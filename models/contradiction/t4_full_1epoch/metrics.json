@@ -1,0 +1,382 @@
+{
+  "version": "t4_full_1epoch",
+  "base_model": "distilbert-base-uncased",
+  "labels": [
+    "contradiction",
+    "consistent",
+    "neutral"
+  ],
+  "trained_at": "2026-11-12T13:16:12+00:00",
+  "hyperparameters": {
+    "epochs": 1.0,
+    "batch_size": 16,
+    "learning_rate": 2e-05,
+    "max_length": 128,
+    "seed": 42
+  },
+  "training_pairs": 37468,
+  "smoke_test": false,
+  "data_summary": {
+    "created_at": "2026-11-11T16:57:53+00:00",
+    "seed": 42,
+    "domain_only": false,
+    "nli_per_label_per_source": 5000,
+    "reviewer_decisions_applied": {
+      "confirmed": 197,
+      "relabelled": 13
+    },
+    "cleaning": {
+      "cleaned_nli_train": {
+        "identical_statements": 23,
+        "duplicate": 1,
+        "too_long": 117
+      },
+      "cleaned_nli_val": {
+        "identical_statements": 3,
+        "too_long": 14
+      },
+      "cleaned_nli_test": {
+        "too_long": 13
+      },
+      "cleaned_domain": {},
+      "leaks_removed": {
+        "val": 1,
+        "test_nli": 6,
+        "test_domain": 0
+      }
+    },
+    "splits": {
+      "train": {
+        "n": 37468,
+        "by_label": {
+          "neutral": 12357,
+          "consistent": 12185,
+          "contradiction": 12926
+        },
+        "by_source": {
+          "mnli": 14865,
+          "domain": 7609,
+          "snli": 14994
+        },
+        "human_verified": 91,
+        "unseen_phrasing": 0
+      },
+      "val": {
+        "n": 3898,
+        "by_label": {
+          "consistent": 1255,
+          "neutral": 1291,
+          "contradiction": 1352
+        },
+        "by_source": {
+          "snli": 1500,
+          "mnli": 1482,
+          "domain": 916
+        },
+        "human_verified": 14,
+        "unseen_phrasing": 0
+      },
+      "test_nli": {
+        "n": 2981,
+        "by_label": {
+          "consistent": 995,
+          "neutral": 989,
+          "contradiction": 997
+        },
+        "by_source": {
+          "snli": 1500,
+          "mnli": 1481
+        },
+        "human_verified": 0,
+        "unseen_phrasing": 0
+      },
+      "test_domain": {
+        "n": 1021,
+        "by_label": {
+          "contradiction": 381,
+          "consistent": 337,
+          "neutral": 303
+        },
+        "by_source": {
+          "domain": 1021
+        },
+        "human_verified": 105,
+        "unseen_phrasing": 637
+      }
+    },
+    "note": "Domain labels are template-generated; only rows with human_verified=true were checked by a person. Domain test pairs never share a scenario or an exact pair with training data."
+  },
+  "results": {
+    "validation": {
+      "n": 3898,
+      "accuracy": 0.7650076962544895,
+      "macro_precision": 0.7649367875311531,
+      "macro_recall": 0.7651087453704312,
+      "macro_f1": 0.7649762844938929,
+      "per_class": {
+        "contradiction": {
+          "precision": 0.7665198237885462,
+          "recall": 0.772189349112426,
+          "f1": 0.7693441414885778,
+          "support": 1352
+        },
+        "consistent": {
+          "precision": 0.776904948939513,
+          "recall": 0.7880478087649403,
+          "f1": 0.7824367088607594,
+          "support": 1255
+        },
+        "neutral": {
+          "precision": 0.7513855898653998,
+          "recall": 0.7350890782339272,
+          "f1": 0.7431480031323414,
+          "support": 1291
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "contradiction",
+          "consistent",
+          "neutral"
+        ],
+        "rows": "true label",
+        "columns": "predicted label",
+        "matrix": [
+          [
+            1044,
+            132,
+            176
+          ],
+          [
+            128,
+            989,
+            138
+          ],
+          [
+            190,
+            152,
+            949
+          ]
+        ]
+      }
+    },
+    "nli_test": {
+      "n": 2981,
+      "accuracy": 0.7333109694733311,
+      "macro_precision": 0.7335575240001876,
+      "macro_recall": 0.7332522466923663,
+      "macro_f1": 0.7333900354537368,
+      "per_class": {
+        "contradiction": {
+          "precision": 0.724,
+          "recall": 0.7261785356068204,
+          "f1": 0.7250876314471708,
+          "support": 997
+        },
+        "consistent": {
+          "precision": 0.7812817904374364,
+          "recall": 0.771859296482412,
+          "f1": 0.7765419615773509,
+          "support": 995
+        },
+        "neutral": {
+          "precision": 0.6953907815631263,
+          "recall": 0.7017189079878665,
+          "f1": 0.6985405133366884,
+          "support": 989
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "contradiction",
+          "consistent",
+          "neutral"
+        ],
+        "rows": "true label",
+        "columns": "predicted label",
+        "matrix": [
+          [
+            724,
+            99,
+            174
+          ],
+          [
+            97,
+            768,
+            130
+          ],
+          [
+            179,
+            116,
+            694
+          ]
+        ]
+      }
+    },
+    "domain_test": {
+      "n": 1021,
+      "accuracy": 0.8403525954946132,
+      "macro_precision": 0.8441821603672937,
+      "macro_recall": 0.8464689409196534,
+      "macro_f1": 0.8408037708444663,
+      "per_class": {
+        "contradiction": {
+          "precision": 0.86,
+          "recall": 0.7900262467191601,
+          "f1": 0.8235294117647058,
+          "support": 381
+        },
+        "consistent": {
+          "precision": 0.8929765886287625,
+          "recall": 0.7922848664688428,
+          "f1": 0.839622641509434,
+          "support": 337
+        },
+        "neutral": {
+          "precision": 0.7795698924731183,
+          "recall": 0.9570957095709571,
+          "f1": 0.8592592592592593,
+          "support": 303
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "contradiction",
+          "consistent",
+          "neutral"
+        ],
+        "rows": "true label",
+        "columns": "predicted label",
+        "matrix": [
+          [
+            301,
+            29,
+            51
+          ],
+          [
+            39,
+            267,
+            31
+          ],
+          [
+            10,
+            3,
+            290
+          ]
+        ]
+      }
+    },
+    "domain_test_unseen_phrasing": {
+      "n": 637,
+      "accuracy": 0.7645211930926217,
+      "macro_precision": 0.7688022117769394,
+      "macro_recall": 0.7842549518907765,
+      "macro_f1": 0.7642681354740418,
+      "per_class": {
+        "contradiction": {
+          "precision": 0.8061674008810573,
+          "recall": 0.71484375,
+          "f1": 0.7577639751552795,
+          "support": 256
+        },
+        "consistent": {
+          "precision": 0.868421052631579,
+          "recall": 0.717391304347826,
+          "f1": 0.7857142857142857,
+          "support": 230
+        },
+        "neutral": {
+          "precision": 0.6318181818181818,
+          "recall": 0.9205298013245033,
+          "f1": 0.7493261455525606,
+          "support": 151
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "contradiction",
+          "consistent",
+          "neutral"
+        ],
+        "rows": "true label",
+        "columns": "predicted label",
+        "matrix": [
+          [
+            183,
+            22,
+            51
+          ],
+          [
+            35,
+            165,
+            30
+          ],
+          [
+            9,
+            3,
+            139
+          ]
+        ]
+      }
+    },
+    "domain_test_human_verified": {
+      "n": 105,
+      "accuracy": 0.8285714285714286,
+      "macro_precision": 0.8415948275862069,
+      "macro_recall": 0.8274042950513539,
+      "macro_f1": 0.8289772727272728,
+      "per_class": {
+        "contradiction": {
+          "precision": 0.9310344827586207,
+          "recall": 0.7714285714285715,
+          "f1": 0.84375,
+          "support": 35
+        },
+        "consistent": {
+          "precision": 0.84375,
+          "recall": 0.7941176470588235,
+          "f1": 0.8181818181818182,
+          "support": 34
+        },
+        "neutral": {
+          "precision": 0.75,
+          "recall": 0.9166666666666666,
+          "f1": 0.825,
+          "support": 36
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "contradiction",
+          "consistent",
+          "neutral"
+        ],
+        "rows": "true label",
+        "columns": "predicted label",
+        "matrix": [
+          [
+            27,
+            2,
+            6
+          ],
+          [
+            2,
+            27,
+            5
+          ],
+          [
+            0,
+            3,
+            33
+          ]
+        ]
+      }
+    }
+  },
+  "caveats": [
+    "Evidence-specific labels are template-generated; only rows marked human_verified were checked by a person.",
+    "Scores on the evidence-specific test set measure generalisation to unseen scenarios and phrasings in the same style, not reliability on real legal evidence.",
+    "SNLI / MultiNLI scores do not show reliability in the legal domain.",
+    "Model scores are softmax outputs and are not calibrated probabilities."
+  ]
+}
